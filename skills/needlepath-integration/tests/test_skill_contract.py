@@ -84,7 +84,9 @@ class NeedlepathIntegrationSkillContractTest(unittest.TestCase):
         self.assertIn("every non-applied outcome", skill)
         # mandatory context stays outside selection
         self.assertIn("Keep system prompts, governance policy, tool schemas, and other mandatory context outside selection", skill)
+        self.assertIn("Send system and developer text and tool descriptions as `instruction` records", skill)
         self.assertIn("Tool schemas are mandatory context, never candidates", contract)
+        self.assertIn("Write back an entry's `text` only when its `security_action` is `quarantine`", contract)
         # metadata only, never prompts or credentials
         self.assertIn("Emit metadata only. Never log prompts, record content, excerpts, credentials", skill)
         # production request paths never raise on a decline

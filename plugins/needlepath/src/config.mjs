@@ -35,7 +35,7 @@ export function hasRecentSuccessfulDoctor(doctor, now = Date.now()) {
   return Number.isFinite(checkedAt) && checkedAt <= now && now - checkedAt <= DOCTOR_MAX_AGE_MS;
 }
 
-export function loadConfig(env = process.env, state = {}) {
+export function loadConfig(env = process.env, state = {}, now = Date.now()) {
   const configuredMode = env.CLAUDE_PLUGIN_OPTION_NEEDLEPATH_MODE;
   const requestedMode = state.emergencyPassThrough
     ? "emergency-pass-through"
@@ -45,7 +45,7 @@ export function loadConfig(env = process.env, state = {}) {
 
   return {
     apiKey: env.CLAUDE_PLUGIN_OPTION_NEEDLEPATH_API_KEY || "",
-    mode: mode === "auto" && !hasRecentSuccessfulDoctor(state.doctor) ? "shadow" : mode,
+    mode: mode === "auto" && !hasRecentSuccessfulDoctor(state.doctor, now) ? "shadow" : mode,
     baseUrl: safeBaseUrl(env.CLAUDE_PLUGIN_OPTION_NEEDLEPATH_BASE_URL),
     minTokens: boundedNumber(
       env.CLAUDE_PLUGIN_OPTION_NEEDLEPATH_MIN_TOKENS,

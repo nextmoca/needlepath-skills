@@ -17,7 +17,7 @@ Use exactly one shape per call:
 - `text`: one document, transcript, or already-rendered context block, sent as one block.
 - `records`: state with identity or role, such as tool results, retrieved documents, artifacts, errors, or prior model messages.
 
-For records, use stable ids and truthful kinds: `user_input`, `llm_response`, `tool_call`, `tool_result`, `external_data`, `error`, or `artifact`. Tool schemas are mandatory context, never candidates. Preserve the application's original rendering separately for fail-open.
+For records, use stable ids and truthful kinds: `user_input`, `llm_response`, `tool_call`, `tool_result`, `external_data`, `error`, `artifact`, or `instruction`. Tool schemas are mandatory context, never candidates; send their descriptions as `instruction` records. Preserve the application's original rendering separately for fail-open.
 
 ## Mandatory Context
 
@@ -28,6 +28,8 @@ Keep these outside candidates and concatenate them around the applied or origina
 - tool/function schemas and output contracts
 - current user request when it is itself mandatory model input
 - records the application cannot safely omit
+
+Send the system and developer instructions and every tool and parameter description in the same request as records of kind `instruction`, with `source_kind` `system`, `developer` or `tool` and the field path in `source`. The service never selects or trims them and returns each one whole in `instructions[]`. Write back an entry's `text` only when its `security_action` is `quarantine`; a missing entry, or any failure, keeps the original text.
 
 ## Application Rule
 

@@ -101,7 +101,8 @@ async function runDoctor(env, dependencies) {
 async function callTool(name, args, env, dependencies) {
   if (name === "needlepath_status") {
     const state = await readState(env.CLAUDE_PLUGIN_DATA);
-    return content(status(loadConfig(env, state), state));
+    const now = (dependencies.now?.() || new Date()).getTime();
+    return content(status(loadConfig(env, state, now), state));
   }
   if (name === "needlepath_doctor") return content(await runDoctor(env, dependencies));
   if (name !== "needlepath_set_mode") return null;

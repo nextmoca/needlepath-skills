@@ -13,7 +13,7 @@ Implement Needlepath at the application's context assembly boundary. Prefer a su
 - Fail open: a Needlepath decline or failure must preserve that exact context.
 - Apply a selection only when `result.applied` is true. Otherwise pass the exact original context.
 - Treat `reason` and future outcome fields as open enums. Never infer safety from a reason string.
-- Keep system prompts, governance policy, tool schemas, and other mandatory context outside selection.
+- Keep system prompts, governance policy, tool schemas, and other mandatory context outside selection. Send system and developer text and tool descriptions as `instruction` records: they are screened whole, never trimmed, and only the `instructions[]` text the service returns is written back.
 - Start in client-side shadow mode unless the user explicitly requests live mode.
 - Never use `select_or_raise()` or `selectOrThrow()` in a production request path.
 - Emit metadata only. Never log prompts, record content, excerpts, credentials, or raw selection errors.
